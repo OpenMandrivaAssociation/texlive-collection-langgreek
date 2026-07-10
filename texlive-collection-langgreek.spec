@@ -1,49 +1,46 @@
-Name:		texlive-collection-langgreek
-Epoch:		1
-Version:	65038
-Release:	2
+%global tl_name collection-langgreek
+%global tl_revision 65038
+
+Name:		texlive-%{tl_name}
+Version:	%{tl_revision}
+Release:	1
 Summary:	Greek
 Group:		Publishing
-URL:		https://tug.org/texlive
-License:	http://www.tug.org/texlive/LICENSE.TL
-Source0:	http://mirrors.ctan.org/systems/texlive/tlnet/archive/collection-langgreek.r%{version}.tar.xz
+URL:		https://www.ctan.org/pkg/collection-langgreek
+License:	LPPL
+Source0:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/collection-langgreek.r%{tl_revision}.tar.xz
 BuildArch:	noarch
+BuildSystem:	texlive
 BuildRequires:	texlive-tlpkg
-Requires(pre):	texlive-tlpkg
-Requires:	texlive-collection-basic
-Requires:	texlive-babel-greek
-Requires:	texlive-betababel
-Requires:	texlive-bgreek
-Requires:	texlive-cbfonts
-Requires:	texlive-cbfonts-fd
-Requires:	texlive-gfsbaskerville
-Requires:	texlive-gfsporson
-Requires:	texlive-greek-fontenc
-Requires:	texlive-greek-inputenc
-Requires:	texlive-greekdates
-Requires:	texlive-greektex
-Requires:	texlive-hyphen-greek
-Requires:	texlive-hyphen-ancientgreek
-Requires:	texlive-ibycus-babel
-Requires:	texlive-ibygrk
-Requires:	texlive-kerkis
-Requires:	texlive-levy
-Requires:	texlive-lgreek
-Requires:	texlive-mkgrkindex
-Requires:	texlive-teubner
-Requires:	texlive-xgreek
-Requires:	texlive-yannisgr
+%texlive_base_requires
+Requires:	texlive(babel-greek)
+Requires:	texlive(begingreek)
+Requires:	texlive(betababel)
+Requires:	texlive(cbfonts)
+Requires:	texlive(cbfonts-fd)
+Requires:	texlive(collection-basic)
+Requires:	texlive(gfsbaskerville)
+Requires:	texlive(gfsporson)
+Requires:	texlive(greek-fontenc)
+Requires:	texlive(greek-inputenc)
+Requires:	texlive(greekdates)
+Requires:	texlive(greektex)
+Requires:	texlive(greektonoi)
+Requires:	texlive(hyphen-ancientgreek)
+Requires:	texlive(hyphen-greek)
+Requires:	texlive(ibycus-babel)
+Requires:	texlive(ibygrk)
+Requires:	texlive(kerkis)
+Requires:	texlive(levy)
+Requires:	texlive(lgreek)
+Requires:	texlive(lgrmath)
+Requires:	texlive(mkgrkindex)
+Requires:	texlive(talos)
+Requires:	texlive(teubner)
+Requires:	texlive(xgreek)
+Requires:	texlive(yannisgr)
+Provides:	texlive(%{tl_name}) = %{tl_revision}
 
 %description
 Support for Greek.
 
-#-----------------------------------------------------------------------
-%files
-
-#-----------------------------------------------------------------------
-%prep
-%autosetup -p1 -c
-
-%build
-
-%install
